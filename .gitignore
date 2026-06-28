@@ -1,0 +1,31 @@
+# Dependency directories
+node_modules/
+**/node_modules/
+
+# Local env files
+.env*
+**/.env*
+
+# Production builds
+dist/
+**/dist/
+
+# Backend uploads
+backend/uploads/
+
+# Local database/Prisma generated files (do NOT ignore prisma/migrations)
+.prisma/
+
+# Log files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Test/diagnostic files
+.playwright-mcp/
+*-snapshot.txt
