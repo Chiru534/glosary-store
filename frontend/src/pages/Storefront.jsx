@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Search, ShoppingBag, AlertCircle, Loader, Shield } from 'lucide-react';
+import { Search, ShoppingBag, AlertCircle, Loader } from 'lucide-react';
 import { api } from '../api';
 import { useApp } from '../context/AppContext';
 
@@ -25,11 +25,7 @@ export default function Storefront() {
     setSearchParams(newParams);
   };
 
-  useEffect(() => {
-    fetchProducts();
-  }, [selectedCategory]);
-
-  const fetchProducts = async () => {
+  const fetchProducts = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
@@ -41,7 +37,11 @@ export default function Storefront() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [selectedCategory]);
+
+  useEffect(() => {
+    fetchProducts();
+  }, [fetchProducts]);
 
   const filteredProducts = products.filter((product) =>
     product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||

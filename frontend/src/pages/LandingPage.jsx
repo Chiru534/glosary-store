@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Truck, ShieldCheck, Users, Tag, ArrowRight, Star, Heart, Check, ShoppingBag, MapPin, Phone, Mail, Sparkles, Layers } from 'lucide-react';
+import { Truck, ShieldCheck, Users, Tag, ArrowRight, Star, ShoppingBag, Sparkles } from 'lucide-react';
 
 // Subcomponents for cleaner modular structure
 function FeatureCard({ icon: Icon, title, description }) {
